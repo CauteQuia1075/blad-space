@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blad Space — Finanzas y Tareas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>Blad Space</h1>
+        <p class="subtitle">Control personal de finanzas y tareas</p>
+      </div>
+      <span id="current-date" class="date-badge"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Resumen rápido -->
+    <section class="summary-grid">
+      <article class="card stat-card">
+        <span class="stat-label">Balance Total</span>
+        <strong id="balance-total" class="stat-value">$0</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Ingresos</span>
+        <strong id="income-total" class="stat-value positive">$0</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Gastos</span>
+        <strong id="expense-total" class="stat-value negative">$0</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Tareas Pendientes</span>
+        <strong id="tasks-pending" class="stat-value accent">0</strong>
+      </article>
+    </section>
+
+    <!-- Módulos principales -->
+    <section class="modules-grid">
+      <!-- Módulo de Finanzas -->
+      <div class="card module">
+        <div class="module-header">
+          <h2>Finanzas</h2>
+        </div>
+
+        <form id="finance-form" class="form-stack">
+          <input
+            type="text"
+            id="tx-desc"
+            placeholder="Descripción (ej. Almuerzo, Pago freelance)"
+            required
+          />
+          <div class="form-row">
+            <input
+              type="number"
+              id="tx-amount"
+              placeholder="Monto"
+              min="1"
+              step="any"
+              required
+            />
+            <select id="tx-type">
+              <option value="expense">Gasto (-)</option>
+              <option value="income">Ingreso (+)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Agregar movimiento</button>
+        </form>
+
+        <ul id="tx-list" class="item-list"></ul>
+      </div>
+
+      <!-- Módulo de Tareas -->
+      <div class="card module">
+        <div class="module-header">
+          <h2>Tareas</h2>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+            <button type="button" class="filter-btn" data-filter="pending">Pendientes</button>
+            <button type="button" class="filter-btn" data-filter="done">Listas</button>
+          </div>
+        </div>
+
+        <form id="task-form" class="form-stack">
+          <input
+            type="text"
+            id="task-title"
+            placeholder="Nueva tarea (ej. Pagar internet)"
+            required
+          />
+          <div class="form-row">
+            <select id="task-priority">
+              <option value="media">Prioridad Media</option>
+              <option value="alta">Prioridad Alta</option>
+              <option value="baja">Prioridad Baja</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Agregar tarea</button>
+          </div>
+        </form>
+
+        <ul id="task-list" class="item-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
